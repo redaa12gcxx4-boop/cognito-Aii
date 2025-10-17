@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cognito ai: مستقبل الذكاء</title>
+    <link href="https://fonts.googleapis.com/css2?family=cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* ضبط الخطوط الأساسية والألوان */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'cairo', sans-serif;
+        }
+
+        body {
+            background-color: #01010a; /* لون الخلفية: كحلي داكن جداً */
+            color: #e0e0e0; /* لون الخط الأساسي */
+            overflow-x: hidden;
+            min-height: 100vh;
+            scroll-behavior: smooth; 
+        }
+
+        /* ------------------ تأثير نبضة التوهج المضاف ------------------ */
+        .glow-pulse-active {
+            animation: screenglowpulse 0.3s ease-out;
+        }
+
+        @keyframes screenglowpulse {
+            0% { 
+                box-shadow: 0 0 0 rgba(0, 0, 0, 0); 
+            }
+            50% { 
+                box-shadow: 0 0 50px #a020f0, 0 0 100px #a020f0; 
+                background-color: rgba(160, 32, 240, 0.05); 
+            }
+            100% { 
+                box-shadow: 0 0 0 rgba(0, 0, 0, 0); 
+                background-color: #01010a; 
+            }
+        }
+        /* ----------------------------------------------------------- */
+        
+        /* ------------------ تصميم قسم المقدمة الانجليزية (معدل) ------------------ */
+        #reda-intro {
+            padding: 40px 20px 20px;
+            background-color: #000005; 
+            color: #e0e0e0;
+            border-bottom: 2px solid #00ffff;
+            /* >>>>>>>>>>>>>>> تم التعديل: تفعيل الفليكس بوكس للعرض الأفقي <<<<<<<<<<<<<<< */
+            display: flex;
+            flex-direction: column; /* جعل المحتوى عمودياً */
+            align-items: center;    /* توسيط المحتوى أفقياً */
+            gap: 30px;              /* إضافة مسافة بين العناصر */
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* تعديل لعرض العناصر الداخلية في صف واحد */
+        #reda-intro > .intro-video-container,
+        #reda-intro > .profile-content {
+            width: 100%;
+            max-width: 1400px; /* لضمان أقصى عرض */
+            display: flex;
+            justify-content: space-between; /* توزيع المحتوى على اليمين واليسار */
+            align-items: flex-start;
+        }
+
+
+        /* حاوية المعلومات الشخصية (اليمين) */
+        .profile-content {
+            flex-grow: 1; /* لتأخذ المساحة المتبقية */
+            text-align: right;
+            max-width: 70%;
+        }
+
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #a020f0; 
+            box-shadow: 0 0 15px #a020f0, 0 0 30px rgba(160, 32, 240, 0.5); 
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-pic:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #a020f0, 0 0 50px rgba(160, 32, 240, 0.7);
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(0.2); 
+        }
+        
+        .reda-title {
+            font-family: 'cairo', sans-serif; 
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #00ffff;
+            text-shadow: 0 0 8px #00ffff;
+            margin-bottom: 10px;
+        }
+
+        .reda-bio {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 0 0 auto;
+            color: #b0b0b0;
+            line-height: 1.6;
+            text-align: right;
+        }
+        
+        /* >>>>>>>>>>>>>>> تصميم حاوية الفيديو الجديد (اليسار) <<<<<<<<<<<<<<< */
+        .intro-video-container {
+            flex-shrink: 0; /* لمنع الانكماش */
+            width: 350px; /* حجم مناسب */
+            height: 350px;
+            background-color: #1a0a2e;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid #a020f0; /* إطار بنفسجي */
+            box-shadow: 0 0 20px #a020f0, 0 0 40px rgba(160, 32, 240, 0.5);
+            transition: all 0.5s ease;
+            position: relative;
+        }
+        
+        .intro-video-container:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 30px #00ffff, 0 0 60px rgba(0, 255, 255, 0.7); /* تغيير التوهج عند التمرير */
+        }
+        
+        .intro-video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .intro-video-container .video-overlay {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            text-shadow: 0 0 10px black;
+            pointer-events: none; /* لضمان أن النقر يذهب للفيديو */
+        }
+        
+        .intro-video-container:hover .video-overlay {
+            opacity: 1;
+        }
+        /* ----------------------------------------------------------- */
+
+
+        /* ------------------ تصميم الـ hero section (معدل) ------------------ */
+        .hero-section {
+            position: relative;
+            /* تم زيادة الارتفاع ليتسع المحتوى الجديد */
+            min-height: 120vh; 
+            padding: 100px 20px 40px;
+            display: flex; /* تفعيل فليكس بوكس */
+            flex-direction: column; /* المحتوى الجديد ثم القديم */
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        /* ------------------ تصميم رسالة الترحيب المتحركة (المطلوبة) ------------------ */
+        .animated-welcome {
+            position: relative; /* تم تغييرها من absolute */
+            z-index: 3; /* لضمان ظهورها فوق كل شيء */
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: #fff;
+            text-align: center;
+            opacity: 0; /* يبدأ مخفياً */
+            animation: 
+                fadeinup 1.5s ease-out forwards, /* إظهار مع حركة للأعلى */
+                shimmer 3s infinite alternate 1.5s; /* تأثير التلألؤ بعد الظهور */
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        /* تأثير التوهج المبدئي */
+        .animated-welcome span {
+            text-shadow: 
+                0 0 5px #00ffff, 
+                0 0 10px #a020f0,
+                0 0 15px #00ffff;
+        }
+
+        /* الإنميشن: الظهور من الأسفل للأعلى */
+        @keyframes fadeinup {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* الإنميشن: تأثير التلألؤ والوميض */
+        @keyframes shimmer {
+            0% {
+                text-shadow: 
+                    0 0 5px #00ffff, 
+                    0 0 15px #a020f0;
+            }
+            50% {
+                text-shadow: 
+                    0 0 10px #00ffff, 
+                    0 0 25px #a020f0, 
+                    0 0 50px rgba(0, 255, 255, 0.7);
+                color: #e0e0e0;
+            }
+            100% {
+                 text-shadow: 
+                    0 0 5px #00ffff, 
+                    0 0 15px #a020f0;
+            }
+        }
+        /* ----------------------------------------------------------- */
+
+
+        /* حاوية الترحيب الجديدة */
+        .welcome-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: row-reverse; /* النص يسار والصورة يمين ليتناسب مع RTL */
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 20px; /* تم التعديل: تقليل المسافة السفلية */
+            padding: 20px;
+            animation: fadein 2s ease-out;
+            text-align: right;
+        }
+
+        .welcome-text {
+            flex: 1;
+        }
+
+        .welcome-text h2 {
+            font-size: 3rem;
+            color: #a020f0; /* بنفسجي */
+            text-shadow: 0 0 10px #a020f0;
+            margin-bottom: 15px;
+        }
+
+        .welcome-text p {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            line-height: 1.8;
+            /* إضافة خط عمودي على اليمين */
+            border-right: 3px solid #00ffff; 
+            padding-right: 15px;
+        }
+
+        .welcome-image-wrapper {
+            flex-shrink: 0; /* لمنع الصورة من الانكماش */
+            /* >>>>>>>>>>>>>> تم تصغير الأبعاد هنا <<<<<<<<<<<<<< */
+            width: 300px; /* عرض أصغر للصورة */
+            height: 200px; /* ارتفاع أصغر للصورة */
+            
+            overflow: hidden;
+            border-radius: 15px;
+            border: 3px solid #00ffff;
+            box-shadow: 0 0 20px #00ffff, 0 0 40px rgba(0, 255, 255, 0.5); 
+            transition: transform 0.5s ease;
+        }
+
+        .welcome-image-wrapper:hover {
+            transform: scale(1.03);
+        }
+
+        .welcome-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* صورة الدماغ المضيء */
+            filter: brightness(1.2); 
+        }
+
+        /* طبقة الشبكة المضيئة (glow grid) */
+        #glow-grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at center, rgba(160, 32, 240, 0.1) 0%, transparent 70%), 
+                repeating-linear-gradient(0deg, #1a1a2e10, #1a1a2e10 1px, transparent 1px, transparent 100px),
+                repeating-linear-gradient(90deg, #1a1a2e10, #1a1a2e10 1px, transparent 1px, transparent 100px);
+            opacity: 0.5;
+            z-index: 1;
+            animation: pulseglow 15s infinite alternate;
+        }
+
+        @keyframes pulseglow {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.6; }
+        }
+
+        /* محتوى الهيرو ليظهر فوق الشبكة */
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+            animation: fadein 2s ease-out;
+            text-align: center; /* العنوان والزر يعودان للمحاذاة الوسطى */
+        }
+
+        @keyframes fadein {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* العنوان الرئيسي بتأثير النيون (neon title) */
+        .neon-title {
+            font-size: 5rem; 
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #00ffff; 
+            text-shadow: 
+                0 0 10px #00ffff, 
+                0 0 20px #00ffff, 
+                0 0 40px rgba(0, 255, 255, 0.8),
+                0 0 80px rgba(0, 255, 255, 0.4); 
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #8a2be2; 
+        }
+
+        /* زر التفاعل (call to action button) */
+        .cta-button {
+            display: inline-block;
+            text-decoration: none; 
+            text-align: center;
+
+            background-color: transparent;
+            color: #00ffff;
+            border: 2px solid #00ffff;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease-in-out;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            background-color: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 15px #00ffff;
+            transform: scale(1.05);
+        }
+
+        /* تأثير النقطة المتحركة داخل الزر (dot animation) */
+        .dot-animation {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #a020f0; 
+            border-radius: 50%;
+            margin-right: 10px;
+            opacity: 0;
+            animation: flash 1.5s infinite;
+        }
+
+        @keyframes flash {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+
+        .cta-button:hover .dot-animation {
+            opacity: 1;
+        }
+
+        /* ------------------ معرض صور الذكاء الاصطناعي (AI Gallery) ------------------ */
+        .section-padding {
+            padding: 80px 20px;
+        }
+
+        .ai-gallery-section {
+            text-align: center;
+            background-color: #0d0d1a; 
+            border-top: 3px solid #a020f0; 
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+            margin-bottom: 60px;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .image-card {
+            background-color: #1a1a2e;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .image-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4), 0 0 15px #a020f0;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 250px; 
+            object-fit: cover; 
+            display: block;
+            filter: brightness(0.9); 
+            transition: filter 0.3s ease;
+        }
+
+        .image-card:hover img {
+            filter: brightness(1.1); 
+        }
+
+        .image-card .caption {
+            padding: 20px;
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            font-weight: 700;
+            background-color: #1a1a2e;
+            text-align: right; 
+        }
+        
+        /* ------------------ قسم المحاور والخدمات ------------------ */
+        .core-focus-section {
+            background-color: #01010a;
+            border-top: 3px solid #8a2be2;
+        }
+
+        .focus-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .focus-card {
+            background-color: #1a0a2e; /* خلفية أغمق للتركيز */
+            border-radius: 10px;
+            padding: 30px;
+            width: 300px;
+            text-align: center;
+            border: 2px solid #8a2be2;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .focus-card:hover {
+            background-color: #2e0d4d;
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(138, 43, 226, 0.8);
+        }
+
+        .focus-card i {
+            font-size: 3rem;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+            margin-bottom: 15px;
+        }
+
+        .focus-card h3 {
+            font-size: 1.5rem;
+            color: #e0e0e0;
+            margin-bottom: 10px;
+        }
+
+        .focus-card p {
+            font-size: 1rem;
+            color: #b0b0b0;
+        }
+
+        /* ------------------ قسم المدونة والرؤى ------------------ */
+        .blog-section {
+            background-color: #0d0d1a;
+            border-top: 3px solid #00ffff;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .blog-card {
+            background-color: #1a1a2e;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: right;
+            border-right: 4px solid #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+            transition: box-shadow 0.3s;
+        }
+        
+        .blog-card:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .blog-card h4 {
+            font-size: 1.3rem;
+            color: #00ffff;
+            margin-bottom: 10px;
+        }
+
+        .blog-card p {
+            font-size: 0.95rem;
+            color: #b0b0b0;
+            margin-bottom: 15px;
+        }
+        
+        .blog-card .read-more {
+            color: #a020f0;
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+        
+        .blog-card .read-more:hover {
+            color: #e0a0ff;
+        }
+        
+        /* ------------------ تصميم قسم الفيديوهات الجديد (معدل: محاذاة لليسار) ------------------ */
+        .video-section {
+            text-align: right; /* محاذاة العنوان لليمين */
+            background-color: #000005; 
+            border-top: 3px solid #a020f0; 
+        }
+        
+        @keyframes floatingpulse {
+            0% { transform: translateY(0); box-shadow: 0 0 20px #a020f0; }
+            50% { transform: translateY(-5px); box-shadow: 0 0 30px #00ffff; }
+            100% { transform: translateY(0); box-shadow: 0 0 20px #a020f0; }
+        }
+
+        /* تعديل لعرض فيديو واحد كبير ومحاذٍ لليسار */
+        .video-grid {
+            display: block; /* إلغاء الفليكس بوكس */
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-bottom: 40px; 
+            text-align: left; /* مهم: لجعل بطاقة الفيديو تنجرف إلى اليسار ضمن الحاوية */
+        }
+
+        .video-card {
+            float: left; /* جعل البطاقة تنجرف إلى اليسار */
+            clear: both; /* لضمان عدم وجود عناصر أخرى على اليمين */
+            
+            background-color: #1a0a2e; 
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(160, 32, 240, 0.4), 0 0 20px rgba(0, 255, 255, 0.2); 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 90%; 
+            max-width: 700px; /* تقليل العرض قليلاً */
+            position: relative; 
+            animation: floatingpulse 3s infinite ease-in-out; /* إضافة تأثير حركة بسيطة */
+            margin-left: 50px; /* تباعد عن الحافة اليسرى */
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px) scale(1.02); /* تكبير الحركة عند المرور */
+            box-shadow: 0 0 30px #a020f0, 0 0 60px #00ffff;
+            animation: none; /* إيقاف النبضة عند المرور */
+        }
+
+        .video-card video { 
+            width: 100%;
+            height: 450px; /* تعديل الطول */
+            object-fit: cover; 
+            display: block;
+            border: 5px solid #00ffff; /* إضافة إطار نيون */
+            box-shadow: inset 0 0 10px #00ffff;
+            cursor: pointer; 
+        }
+
+        .video-card .video-caption {
+            padding: 15px 10px;
+            color: #e0e0e0;
+            font-size: 1.2rem; /* تكبير الخط قليلاً */
+            font-weight: 700;
+            border-top: 2px solid #a020f0;
+        }
+        
+        /* ------------------ قسم التواصل (المعدّل) ------------------ */
+        .contact-section {
+            background-color: #000005; 
+            border-top: 3px solid #a020f0;
+            text-align: center;
+        }
+        
+        /* تنسيق زر فيس بوك الجديد */
+        .facebook-cta {
+            display: inline-block;
+            text-decoration: none;
+            background-color: #1877f2; /* لون فيس بوك */
+            color: #ffffff;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+            margin-top: 40px; 
+        }
+
+        .facebook-cta i {
+            margin-left: 10px; /* تباعد الأيقونة عن النص */
+        }
+        
+        .facebook-cta:hover {
+            background-color: #166fe5;
+            box-shadow: 0 0 20px rgba(24, 119, 242, 0.5);
+        }
+
+        .social-links {
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            color: #00ffff;
+            font-size: 2rem;
+            margin: 0 15px;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #a020f0;
+            text-shadow: 0 0 15px #a020f0;
+        }
+        
+        /* ------------------ التذييل (Footer) ------------------ */
+        .site-footer {
+            background-color: #000000;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #555;
+            border-top: 1px solid #1a1a2e;
+        }
+        
+
+        /* استجابة الأجهزة (responsive design) */
+        @media (max-width: 1024px) {
+            .welcome-container {
+                flex-direction: column; /* جعل العناصر تتكدس فوق بعضها */
+                text-align: center;
+            }
+
+            .welcome-image-wrapper {
+                width: 100%; /* عرض كامل على الشاشات الصغيرة */
+                max-width: 500px;
+                height: 250px;
+                margin-top: 20px;
+            }
+            
+            .welcome-text {
+                order: -1; /* لجعل النص يظهر قبل الصورة في وضع التكدس */
+            }
+
+            .welcome-text p {
+                text-align: center;
+                border-right: none;
+                padding-right: 0;
+                border-bottom: 3px solid #00ffff;
+                padding-bottom: 10px;
+            }
+            
+            .hero-section {
+                /* زيادة ارتفاع القسم في وضع التكدس */
+                min-height: auto; 
+                padding-top: 40px;
+            }
+            
+            /* تعديل استجابة الفيديو على الأجهزة اللوحية */
+            .video-card {
+                float: none; /* إلغاء الإنجراف */
+                margin: 0 auto; /* توسيط البطاقة */
+                width: 100%;
+                max-width: 700px;
+            }
+            .video-card video {
+                height: 400px; 
+            }
+            
+            /* >>>>>>>>>>>>>>> استجابة الفيديو في المقدمة <<<<<<<<<<<<<<< */
+            #reda-intro {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px; /* تقليل المسافة في الموبايل */
+            }
+            
+            /* تعديل: إزالة الفليكس الفرعي ليعود التكدس على الشاشات الصغيرة */
+            #reda-intro > .intro-video-container,
+            #reda-intro > .profile-content {
+                display: block; /* إلغاء الفليكس ليتكدسوا فوق بعضهم */
+            }
+            
+            .profile-content {
+                max-width: 100%;
+            }
+            .profile-container {
+                align-items: center;
+            }
+            .reda-bio {
+                text-align: center;
+                margin: 0 auto 20px auto;
+                max-width: 100%;
+            }
+            .intro-video-container {
+                width: 100%;
+                height: 300px;
+                max-width: 600px;
+                margin-bottom: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .neon-title {
+                font-size: 3.5rem;
+            }
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            .cta-button {
+                padding: 12px 25px;
+            }
+            .section-title {
+                font-size: 2.5rem;
+            }
+            .image-grid {
+                grid-template-columns: 1fr; 
+            }
+            .reda-title {
+                font-size: 1.8rem;
+            }
+            .reda-bio {
+                font-size: 1rem;
+            }
+            .profile-pic {
+                width: 120px;
+                height: 120px;
+            }
+            .focus-grid, .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            .focus-card {
+                width: 100%;
+            }
+            
+            .welcome-text h2 {
+                font-size: 2.2rem;
+            }
+            
+            /* تعديل استجابة الفيديو على الأجهزة الصغيرة */
+            .video-card {
+                /* إعدادات الموبايل موجودة في الميديا كويري الأكبر لضمان التوسيط */
+                max-width: 90%; 
+            }
+            .video-card video {
+                height: 300px; /* طول مناسب للموبايل */
+            }
+            
+            .intro-video-container {
+                height: 200px;
+            }
+
+            .animated-welcome {
+                font-size: 2rem;
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="reda-intro">
+        <div class="animated-welcome" dir="ltr">
+            <span>W</span>ELCOME TO <span>C</span>OGNITO <span>A</span>I
+        </div>
+        
+        <div style="width: 100%; max-width: 1400px; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+            <div class="intro-video-container">
+                <video id="reda-intro-video" controls preload="metadata" poster="1760516769234.jpg">
+                    <source src="77034_941ffe926eac001bed2d2b3a3b6d0c93.mp4" type="video/mp4">
+                    متصفحك لا يدعم وسم الفيديو.
+                </video>
+                <div class="video-overlay">
+                    شاهد مقدمة Cognito AI
+                </div>
+            </div>
+            <div class="profile-content">
+                <div class="profile-container">
+                    <div class="profile-pic">
+                        <img src="index (1).png" alt="Reda Mahmoud Profile Picture">
+                    </div>
+                    <h2 class="reda-title" dir="ltr">Reda Mahmoud</h2>
+                </div>
+                
+                <p class="reda-bio" dir="ltr">
+                    <strong>Welcome to the future of intelligence at Cognito AI!</strong> As the site's founder, I aim to connect you with the cutting edge of machine learning, neural networks, and complex data analysis. Explore the limitless possibilities of AI, where logic meets creativity.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <header class="hero-section">
+        <div id="glow-grid-overlay"></div>
+        
+        <div class="welcome-container">
+            <div class="welcome-text">
+                <h2>مرحباً بك في عالمنا المفتوح! 🚀</h2>
+                <p>
+                    نحن نؤمن بأن الذكاء الاصطناعي ليس مجرد تقنية، بل هو شريك في الإبداع البشري. انطلق معنا لاستكشاف كيف تشكل خوارزمياتنا المتقدمة واقع الغد، من التحليل العميق للبيانات إلى التفاعلات الروبوتية المبتكرة.
+                </p>
+            </div>
+            <div class="welcome-image-wrapper">
+                <img src="1760516769234.jpg" alt="صورة ضخمة لدماغ رقمي مضيء يمثل الذكاء الاصطناعي">
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1 class="neon-title">
+                cognito ai
+            </h1>
+            <p class="subtitle">تشكيل مستقبل الذكاء - استكشف آفاق التعلم الآلي والبيانات المعقدة.</p>
+
+            <a href="lv_0_٢٠٢٥١٠١٤٢٣٠٦١٥.mp4" 
+               class="cta-button" 
+               id="explore-btn"
+               target="_blank">
+                ابدأ رحلة الاستكشاف
+                <span class="dot-animation"></span>
+            </a>
+        </div>
+        
+    </header>
+
+    <section id="ai-gallery" class="ai-gallery-section section-padding">
+        <h2 class="section-title">اكتشف عوالم الذكاء الاصطناعي</h2>
+        <div class="image-grid">
+            <div class="image-card">
+                <img src="stock-photo-young-woman-scientist-standing-face-to-face-with-ai-human-model-2477815969.jpg" alt="A glowing digital brain representing AI consciousness.">
+                <div class="caption">الوعي الرقمي: حيث يلتقي التفكير الآلي بالإبداع البشري.</div>
+            </div>
+            
+            <div class="image-card">
+                <img src="Screenshot_٢٠٢٥١٠١٤_١٨٢٤١١_Samsung Internet.jpg" alt="Complex neural network glowing with data points.">
+                <div class="caption">الشبكات العصبية: بنية الذكاء، تحلل البيانات وتتعلم.</div>
+            </div>
+
+            <div class="image-card">
+                <img src="Screenshot_٢٠٢٥١٠١٤_١٨٢٩١٦_Samsung Internet.jpg" alt="Sleek, futuristic robot with data interface.">
+                <div class="caption">رفيق المستقبل: الروبوتات الذكية التي تغير حياتنا.</div>
+            </div>
+
+            <div class="image-card">
+                <img src="Screenshot_٢٠٢٥١٠١٤_١٩١٩٣٠_Google.jpg" alt="Abstract visualization of big data analysis.">
+                <div class="caption">تحليل البيانات الضخمة: القوة الكامنة وراء كل قرار ذكي.</div>
+            </div>
+
+            <div class="image-card">
+                <img src="Screenshot_٢٠٢٥١٠١٤_١٩٣٤٠٩_Google.jpg" alt="Futuristic city managed by AI, smart infrastructure.">
+                <div class="caption">مدن المستقبل: تتنفس بالذكاء الاصطناعي، لتحسين كل جانب من جوانب الحياة.</div>
+            </div>
+
+            <div class="image-card">
+                <img src="Screenshot_٢٠٢٥١٠١٤_١٩٤١٣٠_Google.jpg" alt="Glowing AI code matrix.">
+                <div class="caption">قلب الذكاء الاصطناعي: الكود الذي يكتب مستقبلنا.</div>
+            </div>
+
+        </div>
+    </section>
+    
+    <section id="core-focus" class="core-focus-section section-padding">
+        <h2 class="section-title">اهم مجالات : التعلم من نظر Cognito Ai</h2>
+        <div class="focus-grid">
+            
+            <div class="focus-card">
+                <i class="fas fa-brain"></i>
+                <h3>التعلم الآلي العميق</h3>
+                <p>خوارزميات الشبكات العصبية المتقدمة التي تحاكي الدماغ البشري لتحقيق اختراقات لا مثيل لها.</p>
+            </div>
+            
+            <div class="focus-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>تحليل البيانات المتقدم</h3>
+                <p>تحويل البيانات الضخمة إلى رؤى قابلة للتنفيذ تدعم القرارات الاستراتيجية والمستنيرة.</p>
+            </div>
+            
+            <div class="focus-card">
+                <i class="fas fa-robot"></i>
+                <h3>الروبوتات والتفاعل الآلي</h3>
+                <p>استكشاف دمج الروبوتات والأنظمة الذكية لتعزيز الكفاءة في العمل والحياة.</p>
+            </div>
+            
+        </div>
+    </section>
+    
+    <section id="blog-insights" class="blog-section section-padding">
+        <h2 class="section-title">نافذة على المستقبل: أحدث رؤى الذكاء الاصطناعي</h2>
+        <div class="blog-grid">
+            
+            <div class="blog-card">
+                <h4>مستقبل الـ LLMs: تجاوز حدود النص إلى الوعي</h4>
+                <p>15 أكتوبر 2025</p>
+                <p>نناقش أحدث التطورات في نماذج اللغة الكبيرة وتأثيرها على الاتصال البشري وصناعة المحتوى.</p>
+                <a href="#" class="read-more">اقرأ المقال</a>
+            </div>
+            
+            <div class="blog-card">
+                <h4>الأمن السيبراني المعزز بالذكاء الاصطناعي</h4>
+                <p>01 أكتوبر 2025</p>
+                <p>كيف يمكن للتعلم الآلي الكشف عن التهديدات الأمنية المتقدمة والتعامل معها قبل وقوعها.</p>
+                <a href="#" class="read-more">اقرأ المقال</a>
+            </div>
+            
+            <div class="blog-card">
+                <h4>الحوسبة الكمومية والذكاء الاصطناعي: الشراكة القادمة</h4>
+                <p>19 سبتمبر 2025</p>
+                <p>تحليل لكيفية تسخير قوة الحوسبة الكمومية لتسريع وتطوير خوارزميات الذكاء الاصطناعي.</p>
+                <a href="#" class="read-more">اقرأ المقال</a>
+            </div>
+            
+        </div>
+    </section>
+    
+    <section id="ai-videos" class="video-section section-padding">
+        <h2 class="section-title">
+      📹 اليك فيديو يلخص المتوقع في المستقبل بواسطة الذكاء الاصطناعي.
+        </h2>
+        
+        <div class="video-grid">
+            
+            <div class="video-card" style="position: relative;">
+                <video id="video1" controls preload="metadata" poster="1760516769234.jpg"> <source src="lv_0_٢٠٢٥١٠١٥١٩٠٧٥٩(1).mp4" type="video/mp4">
+                    متصفحك لا يدعم وسم الفيديو.
+                </video>
+                <div class="video-caption">
+                    رحلة عبر العقول الآلية 🧠 - فيديو حصري لـ Cognito AI
+                </div>
+            </div>
+            
+            </div>
+    </section>
+    
+    <section id="contact-us" class="contact-section section-padding">
+        <h2 class="section-title">انضم إلى شبكة Cognito AI</h2>
+        <p class="subtitle" style="margin-bottom: 20px;">تواصل معنا الآن لمناقشة مستقبل الذكاء الاصطناعي.</p>
+
+        <a href="https://www.facebook.com/share/1AhKtE71AM/" 
+           class="facebook-cta" 
+           target="_blank">
+            تواصل معنا على فيس بوك
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        
+        <div class="social-links">
+            <a href="https://www.facebook.com/share/1AhKtE71AM/" title="Cognito AI على Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" title="Cognito AI على LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" title="Cognito AI على GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" title="Cognito AI على X (تويتر)"><i class="fab fa-x-twitter"></i></a>
+        </div>
+    </section>
+    
+    <footer class="site-footer">
+        <p>&copy; 2025 Cognito AI. جميع الحقوق محفوظة | موقع ريادي في مستقبل الذكاء.</p>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const gridOverlay = document.getElementById('glow-grid-overlay');
+            const body = document.body;
+            const ctaLink = document.getElementById('explore-btn'); 
+
+            // تفعيل تأثير التوهج عند حركة الماوس
+            document.addEventListener('mousemove', (e) => {
+                const x = e.clientX / window.innerWidth - 0.5;
+                const y = e.clientY / window.innerHeight - 0.5;
+                gridOverlay.style.transform = translate(${x * 10}px, ${y * 10}px); /* تم تصحيح القالب النصي */
+
+                gridOverlay.style.background = `
+                    radial-gradient(circle at ${e.clientX}px ${e.clientY}px, rgba(160, 32, 240, 0.3) 0%, transparent 15%),
+                    radial-gradient(circle at center, rgba(160, 32, 240, 0.1) 0%, transparent 70%), 
+                    repeating-linear-gradient(0deg, #1a1a2e10, #1a1a2e10 1px, transparent 1px, transparent 100px),
+                    repeating-linear-gradient(90deg, #1a1a2e10, #1a1a2e10 1px, transparent 1px, transparent 100px)
+                `;
+            });
+            
+            // تشغيل تأثير النبضة البصرية عند الضغط على زر الاستكشاف.
+            if (ctaLink) {
+                ctaLink.addEventListener('click', (e) => {
+                    // تفعيل تأثير النبضة البصرية
+                    body.classList.add('glow-pulse-active');
+                    
+                    // إزالة تأثير النبضة بعد انتهائه
+                    setTimeout(() => {
+                        body.classList.remove('glow-pulse-active');
+                    }, 300); 
+                });
+            }
+            
+            // سكربت التحكم في تشغيل الفيديو (بالنقر على البطاقة)
+            const videoCards = document.querySelectorAll('.video-card');
+
+            videoCards.forEach(card => {
+                const video = card.querySelector('video');
+                
+                // تشغيل/إيقاف الفيديو عند النقر على العنصر
+                video.addEventListener('click', (e) => {
+                    // منع تنفيذ هذا السلوك إذا كان النقر على أدوات التحكم الافتراضية
+                    if (e.target.tagName === 'VIDEO') {
+                        if (video.paused) {
+                            // إيقاف جميع الفيديوهات الأخرى قبل تشغيل هذا الفيديو (لم يعد ضرورياً لوجود فيديو واحد)
+                            // ولكن تم إبقاؤه لضمان عدم حدوث مشاكل في المستقبل
+                            document.querySelectorAll('video').forEach(v => {
+                                if (v !== video) v.pause();
+                            });
+                            video.play();
+                        } else {
+                            video.pause();
+                        }
+                    }
+                });
+            });
+            
+            // سكربت التحكم في تشغيل فيديو المقدمة بالنقر عليه
+            const introVideoContainer = document.querySelector('.intro-video-container');
+            const introVideo = document.getElementById('reda-intro-video');
+
+            if (introVideoContainer && introVideo) {
+                introVideoContainer.addEventListener('click', () => {
+                    if (introVideo.paused) {
+                        introVideo.play();
+                    } else {
+                        introVideo.pause();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
